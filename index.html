@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Director &amp; Digital Marketing Portfolio</title>
+  <meta name="description" content="Premium portfolio for a Social Media Manager, Digital Marketing Expert, Video Editor, and Creative Strategist." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Syne (Display), Instrument Serif (Editorial Italic), Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#08080a',
+            charcoal: '#0f0f13',
+            smoke: '#16161c',
+            crimson: '#d93829',
+            ember: '#e8533e',
+            ash: '#9ca3af',
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #08080a;
+      --bg-secondary: #121216;
+      --accent: #d93829;
+      --accent-soft: rgba(217, 56, 41, 0.18);
+      --text-primary: #f5f5f7;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Cursor (Desktop Only) */
+    @media (hover: hover) and (pointer: fine) {
+      .custom-cursor-dot,
+      .custom-cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+      }
+      .custom-cursor-dot {
+        width: 6px;
+        height: 6px;
+        background-color: var(--accent);
+      }
+      .custom-cursor-ring {
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.32);
+        background-color: transparent;
+      }
+      .custom-cursor-ring.is-hovering {
+        width: 56px;
+        height: 56px;
+        border-color: var(--accent);
+        background-color: rgba(217, 56, 41, 0.08);
+      }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .custom-cursor-dot,
+      .custom-cursor-ring {
+        display: none !important;
+      }
+    }
+
+    /* Loading Screen */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: #060608;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s ease;
+    }
+    #preloader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Floating Navigation Glass Effect */
+    .nav-scrolled {
+      background: rgba(10, 10, 14, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Cinematic Portrait Float */
+    @keyframes portraitFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-portrait-float {
+      animation: portraitFloat 7s ease-in-out infinite;
+    }
+
+    /* Subtle Pulse for Availability Dot */
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+      50% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+    }
+    .availability-dot {
+      animation: softPulse 2.4s infinite;
+    }
+
+    /* Horizontal Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cinematic Service Card One-by-One Scroll Reveal */
+    .service-card-reveal {
+      opacity: 0;
+      transform: translateY(48px) scale(0.94);
+      transition:
+        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+    }
+    .service-card-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Editorial Card Glow */
+    .glow-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(22, 22, 28, 0.82), rgba(12, 12, 16, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .glow-card:hover {
+      border-color: rgba(217, 56, 41, 0.45);
+      box-shadow: 0 20px 45px -20px rgba(217, 56, 41, 0.22);
+      transform: translateY(-4px);
+    }
+
+    /* Video Grid Responsive Rule: 4 visible initially on mobile, 6 on desktop */
+    .video-card-item {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    @media (max-width: 767px) {
+      .video-grid-collapsed .video-card-item:nth-child(n+5) {
+        display: none;
+      }
+    }
+    @media (min-width: 768px) {
+      .video-grid-collapsed .video-card-item:nth-child(n+7) {
+        display: none;
+      }
+    }
+
+    /* Magnetic Button */
+    .magnetic-btn {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08080a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272f;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-[#f5f5f7] selection:bg-crimson selection:text-white">
+
+  <!-- Film Grain Texture -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="custom-cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Cinematic Preloader -->
+  <div id="preloader" role="status" aria-label="Loading portfolio">
+    <div class="flex flex-col items-center gap-5 px-6 text-center">
+      <div class="font-display text-xl sm:text-3xl font-bold tracking-[0.22em] sm:tracking-[0.28em] uppercase text-white whitespace-nowrap">
+        GROWTH STUDIO<span class="text-crimson">.</span>
+      </div>
+      <div class="w-44 h-[1px] bg-white/10 overflow-hidden relative">
+        <div id="loaderBar" class="absolute inset-y-0 left-0 bg-crimson w-0 transition-all duration-700 ease-out"></div>
+      </div>
+      <span class="text-[11px] uppercase tracking-[0.35em] text-white/45">Let's Explore</span>
+    </div>
+  </div>
+
+  <!-- FLOATING NAVIGATION BAR -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500 py-5">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+      <!-- Brand / Name -->
+      <a href="#home" class="font-display font-bold text-lg sm:text-xl tracking-tight text-white flex items-center gap-2 whitespace-nowrap shrink-0 hoverable">
+        <span id="navBrandName">Growth Studio</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-crimson shrink-0"></span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium tracking-wide text-white/70" aria-label="Primary navigation">
+        <a href="#home" class="nav-link hover:text-white transition-colors hoverable">Home</a>
+        <a href="#about" class="nav-link hover:text-white transition-colors hoverable">About</a>
+        <a href="#experience" class="nav-link hover:text-white transition-colors hoverable">Experience</a>
+        <a href="#work" class="nav-link hover:text-white transition-colors hoverable">My Work</a>
+        <a href="#team" class="nav-link hover:text-white transition-colors hoverable">Team</a>
+        <a href="#services" class="nav-link hover:text-white transition-colors hoverable">Services</a>
+        <a href="#contact" class="nav-link hover:text-white transition-colors hoverable">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#contact"
+          class="magnetic-btn hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-crimson hover:bg-ember text-white text-[13px] font-semibold tracking-wide shadow-lg shadow-crimson/20 hoverable"
+        >
+          <span>Let's Talk</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="lg:hidden p-2.5 rounded-full border border-white/15 bg-white/5 text-white hover:bg-white/10 transition-colors"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <i data-lucide="menu" class="w-5 h-5" id="menuIcon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div
+      id="mobileMenu"
+      class="lg:hidden fixed inset-0 top-[72px] bg-[#08080a]/98 backdrop-blur-2xl z-40 flex flex-col justify-between p-8 transition-all duration-500 opacity-0 pointer-events-none translate-y-4"
+    >
+      <nav class="flex flex-col gap-5 text-2xl font-display font-semibold tracking-tight" aria-label="Mobile navigation">
+        <a href="#home" class="mobile-nav-link text-white/80 hover:text-crimson transition-colors">Home</a>
+        <a href="#about" class="mobile-nav-link text-white/80 hover:text-crimson transition-colors">About</a>
+        <a href="#experience" class="mobile-nav-link text-white/80 hover:text-crimson transition-colors">Experience</a>
+        <a href="#work" class="mobile-nav-link text-white/80 hover:text-crimson transition-colors">My Work</a>
+        <a href="#team" class="mobile-nav-link text-white/80 hover:text-crimson transition-colors">Team</a>
+        <a href="#services" class="mobile-nav-link text-white/80 hover:text-crimson transition-colors">Services</a>
+        <a href="#contact" class="mobile-nav-link text-white/80 hover:text-crimson transition-colors">Contact</a>
+      </nav>
+      <div class="flex flex-col gap-3 pt-6 border-t border-white/10">
+        <a href="#contact" class="mobile-nav-link w-full py-3.5 rounded-full bg-crimson text-center text-sm font-semibold text-white">
+          Let's Talk
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION – CINEMATIC INTRODUCTION WITH INTERACTIVE SMOKE CANVAS -->
+    <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 lg:pt-24 overflow-hidden">
+      <!-- Interactive Atmospheric Smoke Background -->
+      <canvas id="smokeCanvas" class="absolute inset-0 w-full h-full z-0" aria-hidden="true"></canvas>
+
+      <!-- Subtle Cinematic Vignette Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/55 via-transparent to-obsidian pointer-events-none z-[1]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(8,8,10,0.65)_100%)] pointer-events-none z-[1]"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left: Editorial Typography -->
+          <div class="lg:col-span-7 flex flex-col items-start">
+            <!-- Availability & Designation Badge -->
+            <div class="reveal inline-flex flex-nowrap items-center gap-1.5 sm:gap-2.5 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-md mb-6 sm:mb-7 max-w-full overflow-hidden">
+              <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 availability-dot shrink-0"></span>
+              <span id="heroAvailability" class="text-[8.5px] sm:text-xs font-medium uppercase tracking-[0.08em] sm:tracking-[0.2em] text-white/85 whitespace-nowrap shrink-0">Available for Projects</span>
+              <span class="text-white/20 text-[9px] sm:text-[10px] shrink-0">|</span>
+              <span id="heroLocation" class="text-[8.5px] sm:text-xs text-white/55 tracking-normal sm:tracking-wide whitespace-nowrap truncate">Your brand, our creative mind</span>
+            </div>
+
+            <!-- Oversized Display Headline -->
+            <h1 class="reveal font-display text-[clamp(2.5rem,6.2vw,5.4rem)] font-bold leading-[0.98] tracking-[-0.03em] text-white mb-7">
+              Turning Ideas Into
+              <span class="block mt-1">
+                <span class="font-serif italic font-normal text-crimson text-[1.12em] tracking-normal">Digital</span>
+                <span class="relative inline-block">Experiences<span class="text-crimson">.</span></span>
+              </span>
+            </h1>
+
+            <!-- Sub-introduction -->
+            <p id="heroIntro" class="reveal max-w-xl text-base sm:text-lg text-white/65 leading-relaxed font-light mb-10">
+              Social Media Manager, Digital Marketing Expert, Video Editor &amp; Creative Strategist — helping ambitious brands stand out through cinematic storytelling and performance-driven strategy.
+            </p>
+
+            <!-- Two CTA Buttons -->
+            <div class="reveal flex flex-wrap items-center gap-2.5 sm:gap-4 w-full sm:w-auto">
+              <a
+                href="#work"
+                class="magnetic-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-4 py-3 sm:px-7 sm:py-4 rounded-full bg-white text-obsidian font-semibold text-xs sm:text-sm tracking-wide whitespace-nowrap hover:bg-crimson hover:text-white shadow-xl hoverable"
+              >
+                <span>Explore My Work</span>
+                <i data-lucide="play" class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0"></i>
+              </a>
+              <a
+                href="#contact"
+                class="magnetic-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-4 py-3 sm:px-7 sm:py-4 rounded-full border border-white/20 bg-white/[0.03] backdrop-blur-md text-white font-semibold text-xs sm:text-sm tracking-wide whitespace-nowrap hover:border-crimson hover:bg-crimson/10 hoverable"
+              >
+                <span>Let's Work Together</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Editorial Personal Photograph Placeholder -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="reveal relative w-full max-w-[360px] sm:max-w-[400px] animate-portrait-float">
+              <!-- Cinematic Red Rim Glow Behind Image -->
+              <div class="absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr from-crimson/30 via-transparent to-white/10 blur-2xl opacity-70 pointer-events-none"></div>
+
+              <!-- Image Frame -->
+              <div
+                id="heroPortraitContainer"
+                class="relative aspect-[4/5] w-full rounded-[2rem] overflow-hidden border border-white/15 bg-charcoal shadow-2xl"
+              >
+                <img
+                  id="heroPortraitImg"
+                  src=""
+                  alt="Personal portrait"
+                  class="w-full h-full object-cover hidden transition-transform duration-700"
+                />
+
+                <!-- Dedicated Portrait Placeholder (set PORTFOLIO_MEDIA.heroPortraitUrl in code) -->
+                <div id="heroPortraitPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-[#17171d] via-[#101014] to-[#0a0a0d]">
+                  <div class="w-16 h-16 rounded-full border border-white/15 flex items-center justify-center mb-5 bg-white/[0.02]">
+                    <i data-lucide="user" class="w-6 h-6 text-white/40"></i>
+                  </div>
+                  <p class="font-display text-sm font-semibold uppercase tracking-[0.18em] text-white/75 mb-2">Portrait Frame</p>
+                  <p class="text-xs text-white/40 leading-relaxed max-w-[210px]">
+                    Replace <code class="text-white/60">assets/images/profile.jpg</code> with your photo
+                  </p>
+                </div>
+
+                <!-- Subtle Bottom Editorial Gradient -->
+                <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none flex items-end p-6">
+                  <div class="flex items-center justify-between w-full">
+                    <div>
+                      <p id="heroCardName" class="font-display text-sm font-semibold text-white tracking-wide">Your Name</p>
+                      <p id="heroCardRole" class="text-[11px] uppercase tracking-[0.2em] text-white/55">Creative Director</p>
+                    </div>
+                    <span class="text-[10px] font-mono text-crimson border border-crimson/40 px-2 py-0.5 rounded-full">01</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hidden File Input -->
+              <input type="file" id="heroPortraitInput" accept="image/*" class="hidden" />
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Scroll Down Indicator -->
+      <a href="#about" class="hidden md:flex flex-col items-center gap-2 absolute bottom-7 left-1/2 -translate-x-1/2 z-10 text-white/40 hover:text-white transition-colors hoverable" aria-label="Scroll to about section">
+        <span class="text-[10px] uppercase tracking-[0.35em]">Scroll</span>
+        <div class="w-[1px] h-10 bg-gradient-to-b from-white/50 to-transparent"></div>
+      </a>
+    </section>
+
+    <!-- 2. ABOUT ME / PROFESSIONAL INTRODUCTION -->
+    <section id="about" class="relative py-24 sm:py-32 border-t border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+
+          <!-- Left Editorial Label & Portrait Accent -->
+          <div class="lg:col-span-5 reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-8 h-[1px] bg-crimson"></span>
+              <span class="text-xs uppercase tracking-[0.3em] text-white/50 font-medium">About Me</span>
+            </div>
+            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.02] text-white mb-6">
+              More Than Just
+              <span class="font-serif italic font-normal text-crimson block mt-1">Marketing.</span>
+            </h2>
+            <p class="text-white/55 text-sm sm:text-base leading-relaxed">
+              Where cinema-grade visual production meets disciplined digital growth strategy. Every frame, caption, and campaign is engineered to command attention and convert.
+            </p>
+          </div>
+
+          <!-- Right Narrative & Editable Statistics -->
+          <div class="lg:col-span-7 reveal">
+            <p id="aboutNarrative" class="text-lg sm:text-2xl text-white/85 font-light leading-relaxed mb-8">
+              I bridge the gap between <span class="font-serif italic text-white text-[1.15em]">creative direction</span> and <span class="font-serif italic text-crimson text-[1.15em]">measurable growth</span> — combining social media architecture, high-retention video editing, Meta ad creative strategy, and brand storytelling into one cohesive digital presence.
+            </p>
+
+            <!-- Core Pillars Strip -->
+            <div class="flex flex-wrap gap-2.5 mb-12">
+              <span class="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] text-xs uppercase tracking-widest text-white/70">Creative Thinking</span>
+              <span class="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] text-xs uppercase tracking-widest text-white/70">Content Production</span>
+              <span class="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] text-xs uppercase tracking-widest text-white/70">Social Strategy</span>
+              <span class="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] text-xs uppercase tracking-widest text-white/70">Performance Ads</span>
+            </div>
+
+            <!-- Editable Statistics Grid (No invented numbers — cleanly editable) -->
+            <div id="statsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <!-- Populated via JS from SITE_CONFIG -->
+            </div>
+            <p class="text-[11px] text-white/35 mt-4 flex items-center gap-1.5">
+              <i data-lucide="info" class="w-3.5 h-3.5"></i>
+              <span>Click <strong class="text-white/55">Customize</strong> in the top bar anytime to enter your verified numbers.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HORIZONTAL SCROLLING EXPERTISE MARQUEE -->
+    <div class="marquee-wrapper border-y border-white/[0.06] bg-charcoal/50 py-5 overflow-hidden select-none" aria-hidden="true">
+      <div class="marquee-track flex items-center gap-10 text-xl sm:text-2xl font-display font-semibold uppercase tracking-[0.12em] text-white/35">
+        <span>Social Media Management</span><span class="text-crimson">✦</span>
+        <span class="font-serif italic normal-case text-white/70 text-2xl sm:text-3xl">Digital Strategy</span><span class="text-crimson">✦</span>
+        <span>Meta Ads Creative</span><span class="text-crimson">✦</span>
+        <span class="font-serif italic normal-case text-white/70 text-2xl sm:text-3xl">Video Editing</span><span class="text-crimson">✦</span>
+        <span>Brand Direction</span><span class="text-crimson">✦</span>
+        <span class="font-serif italic normal-case text-white/70 text-2xl sm:text-3xl">Marketing Automation</span><span class="text-crimson">✦</span>
+        <!-- Duplicate for seamless loop -->
+        <span>Social Media Management</span><span class="text-crimson">✦</span>
+        <span class="font-serif italic normal-case text-white/70 text-2xl sm:text-3xl">Digital Strategy</span><span class="text-crimson">✦</span>
+        <span>Meta Ads Creative</span><span class="text-crimson">✦</span>
+        <span class="font-serif italic normal-case text-white/70 text-2xl sm:text-3xl">Video Editing</span><span class="text-crimson">✦</span>
+        <span>Brand Direction</span><span class="text-crimson">✦</span>
+        <span class="font-serif italic normal-case text-white/70 text-2xl sm:text-3xl">Marketing Automation</span><span class="text-crimson">✦</span>
+      </div>
+    </div>
+
+    <!-- 4. EXPERIENCE & EXPERTISE SECTION -->
+    <section id="experience" class="py-24 sm:py-32">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-8 h-[1px] bg-crimson"></span>
+              <span class="text-xs uppercase tracking-[0.3em] text-white/50 font-medium">Expertise</span>
+            </div>
+            <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-white">
+              Experience That Creates
+              <span class="font-serif italic font-normal text-crimson">Impact.</span>
+            </h2>
+          </div>
+          <p class="text-white/50 max-w-md text-sm leading-relaxed">
+            Multidimensional capabilities tailored for modern brands seeking authority, retention, and measurable digital growth.
+          </p>
+        </div>
+
+        <div id="expertiseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MY CREATIVE WORK – 9:16 VERTICAL VIDEO SHOWCASE -->
+    <section id="work" class="py-24 sm:py-32 border-t border-white/[0.06] bg-[#0a0a0d]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-8 h-[1px] bg-crimson"></span>
+              <span class="text-xs uppercase tracking-[0.3em] text-white/50 font-medium">Selected Portfolio</span>
+            </div>
+            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-white">
+              Creativity In
+              <span class="font-serif italic font-normal text-crimson">Motion.</span>
+            </h2>
+            <p class="text-white/55 text-sm sm:text-base mt-3">A collection of content, stories, and creative work.</p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button
+              id="addVideoQuickBtn"
+              type="button"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.03] hover:border-crimson hover:text-white text-xs font-medium uppercase tracking-widest text-white/75 transition-all hoverable"
+            >
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Manage Videos</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 9:16 Video Gallery Grid
+             Desktop: 3 columns x 2 rows (6 videos)
+             Mobile: 2 columns x 2 rows initially (4 videos) -->
+        <div id="videoGallery" class="video-grid-collapsed grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- View All Projects Button -->
+        <div class="mt-12 text-center">
+          <button
+            id="toggleAllVideosBtn"
+            type="button"
+            class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-crimson hover:border-crimson text-white text-xs font-semibold uppercase tracking-[0.2em] transition-all hoverable"
+          >
+            <span id="toggleAllVideosLabel">View All Projects</span>
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MEET THE TEAM SECTION -->
+    <section id="team" class="py-24 sm:py-32 border-t border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-8 h-[1px] bg-crimson"></span>
+              <span class="text-xs uppercase tracking-[0.3em] text-white/50 font-medium">The Collective</span>
+            </div>
+            <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-white">
+              Creative Minds.
+              <span class="font-serif italic font-normal text-crimson">One Vision.</span>
+            </h2>
+          </div>
+          <p class="text-white/50 max-w-md text-sm leading-relaxed">
+            Replaceable profile cards ready for your team's real portraits, names, and expertise.
+          </p>
+        </div>
+
+        <div id="teamGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SERVICES SECTION -->
+    <section id="services" class="py-24 sm:py-32 border-t border-white/[0.06] bg-[#0a0a0d]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-14 reveal">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-[1px] bg-crimson"></span>
+            <span class="text-xs uppercase tracking-[0.3em] text-white/50 font-medium">Capabilities</span>
+          </div>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-white">
+            What I Bring To Your
+            <span class="font-serif italic font-normal text-crimson">Brand.</span>
+          </h2>
+        </div>
+
+        <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT SECTION -->
+    <section id="contact" class="relative py-16 sm:py-28 lg:py-32 border-t border-white/[0.06] overflow-hidden">
+      <!-- Ambient Background Glow -->
+      <div class="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-crimson/15 blur-[140px] rounded-full pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
+
+          <!-- Left Info -->
+          <div class="lg:col-span-5 reveal">
+            <div class="flex items-center gap-3 mb-3 sm:mb-4">
+              <span class="w-8 h-[1px] bg-crimson"></span>
+              <span class="text-xs uppercase tracking-[0.3em] text-white/50 font-medium">Inquiries</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.04] text-white mb-6 sm:mb-8">
+              Let's Create Something
+              <span class="font-serif italic font-normal text-crimson block mt-0.5 sm:mt-1">Remarkable.</span>
+            </h2>
+
+            <!-- Social Media Icons -->
+            <div class="flex items-center gap-3 sm:gap-4 pt-2">
+              <a id="socialFacebookLink" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-white/15 bg-white/[0.04] hover:border-crimson hover:bg-crimson/15 text-white hover:text-crimson flex items-center justify-center transition-all hoverable">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true">
+                  <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v6h3v-6h2.5l.5-3h-3V9.5c0-.28.22-.5.5-.5z"/>
+                </svg>
+              </a>
+              <a id="socialInstagramLink" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-white/15 bg-white/[0.04] hover:border-crimson hover:bg-crimson/15 text-white hover:text-crimson flex items-center justify-center transition-all hoverable">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5"></rect>
+                  <circle cx="12" cy="12" r="4.2"></circle>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </a>
+              <a id="socialLinkedinLink" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-white/15 bg-white/[0.04] hover:border-crimson hover:bg-crimson/15 text-white hover:text-crimson flex items-center justify-center transition-all hoverable">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true">
+                  <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <div class="lg:col-span-7 reveal">
+            <form id="contactForm" class="glow-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 space-y-4 sm:space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5">
+                <div class="space-y-1.5">
+                  <label for="fullName" class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-white/50">Full Name *</label>
+                  <input id="fullName" type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-black/40 border border-white/10 focus:border-crimson focus:outline-none text-sm text-white placeholder:text-white/25 transition-colors" />
+                </div>
+                <div class="space-y-1.5">
+                  <label for="email" class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-white/50">Email Address *</label>
+                  <input id="email" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-black/40 border border-white/10 focus:border-crimson focus:outline-none text-sm text-white placeholder:text-white/25 transition-colors" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5">
+                <div class="space-y-1.5">
+                  <label for="company" class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-white/50">Company / Brand</label>
+                  <input id="company" type="text" placeholder="Brand name" class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-black/40 border border-white/10 focus:border-crimson focus:outline-none text-sm text-white placeholder:text-white/25 transition-colors" />
+                </div>
+                <div class="space-y-1.5">
+                  <label for="service" class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-white/50">Service Required *</label>
+                  <select id="service" required class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-black/40 border border-white/10 focus:border-crimson focus:outline-none text-sm text-white transition-colors">
+                    <option value="" class="bg-obsidian">Select a service...</option>
+                    <option value="Social Media Management" class="bg-obsidian">Social Media Management</option>
+                    <option value="Digital Marketing Strategy" class="bg-obsidian">Digital Marketing Strategy</option>
+                    <option value="Meta Ads & Creative Strategy" class="bg-obsidian">Meta Ads &amp; Creative Strategy</option>
+                    <option value="Video Editing & Production" class="bg-obsidian">Video Editing &amp; Production</option>
+                    <option value="Graphic Design & Branding" class="bg-obsidian">Graphic Design &amp; Branding</option>
+                    <option value="Website Development" class="bg-obsidian">Website Development</option>
+                    <option value="Marketing Automation" class="bg-obsidian">Marketing Automation</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="budget" class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-white/50">Project Budget (Optional)</label>
+                <input id="budget" type="text" placeholder="Estimated budget or retainer range" class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-black/40 border border-white/10 focus:border-crimson focus:outline-none text-sm text-white placeholder:text-white/25 transition-colors" />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="description" class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-white/50">Project Description *</label>
+                <textarea id="description" rows="3" required placeholder="Tell me about your goals, timeline, and vision..." class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-black/40 border border-white/10 focus:border-crimson focus:outline-none text-sm text-white placeholder:text-white/25 transition-colors resize-none"></textarea>
+              </div>
+
+              <div id="formStatus" class="hidden"></div>
+
+              <button id="submitBtn" type="submit" class="w-full py-3 sm:py-3.5 rounded-full bg-crimson hover:bg-ember text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] flex items-center justify-center gap-2 transition-all shadow-lg shadow-crimson/20 hoverable">
+                <span>Send Inquiry</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/[0.06] py-10 bg-[#060608]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
+      <div class="font-display font-semibold tracking-wider text-white/75 uppercase">
+        <span id="footerBrandName">Growth Studio</span><span class="text-crimson">.</span>
+      </div>
+      <p>&copy; <span id="currentYear"></span> All rights reserved.</p>
+      <a href="#home" class="hover:text-white transition-colors flex items-center gap-1.5 hoverable">
+        <span>Back to top</span>
+        <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+  <!-- FLOATING WHATSAPP BUTTON (Bottom-Right, Theme Color) -->
+  <a
+    id="floatingWhatsappBtn"
+    href="https://wa.me/916296442920"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-[150] w-14 h-14 rounded-full bg-crimson hover:bg-ember text-white shadow-xl shadow-crimson/35 border border-white/15 flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 hoverable"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.82 2 .89 2.14.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+    </svg>
+  </a>
+
+  <!-- VIDEO LIGHTBOX MODAL -->
+  <div id="videoModal" class="fixed inset-0 z-[200] bg-black/92 backdrop-blur-xl hidden items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="modalVideoTitle">
+    <button
+      id="closeVideoModal"
+      type="button"
+      class="absolute top-5 right-5 sm:top-7 sm:right-7 w-11 h-11 rounded-full bg-white/10 hover:bg-crimson text-white flex items-center justify-center transition-colors z-10"
+      aria-label="Close video modal"
+    >
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+
+    <div class="w-full max-w-[380px] sm:max-w-[420px] flex flex-col items-center gap-4">
+      <div class="w-full aspect-[9/16] rounded-2xl overflow-hidden bg-black border border-white/15 shadow-2xl relative flex items-center justify-center" id="modalMediaContainer">
+        <!-- Video or embed rendered dynamically -->
+      </div>
+      <div class="text-center">
+        <span id="modalVideoCategory" class="text-[11px] uppercase tracking-[0.25em] text-crimson font-medium"></span>
+        <h3 id="modalVideoTitle" class="font-display text-lg font-semibold text-white mt-1"></h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE PORTFOLIO CUSTOMIZER DRAWER -->
+  <div id="editorBackdrop" class="fixed inset-0 z-[250] bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+  <aside
+    id="editorDrawer"
+    class="fixed top-0 right-0 bottom-0 z-[260] w-full max-w-md bg-[#0f0f13] border-l border-white/10 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col"
+    aria-label="Customize portfolio content"
+  >
+    <div class="flex items-center justify-between px-6 py-5 border-b border-white/10">
+      <div>
+        <h3 class="font-display text-base font-bold text-white">Customize Portfolio</h3>
+        <p class="text-[11px] text-white/45">Edits save automatically in your browser.</p>
+      </div>
+      <button id="closeEditorBtn" type="button" class="p-2 rounded-full hover:bg-white/10 text-white/70 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-6 space-y-6 text-sm">
+      <!-- Identity -->
+      <div class="space-y-3">
+        <h4 class="text-[11px] uppercase tracking-[0.25em] text-crimson font-semibold">Identity &amp; Contact</h4>
+        <input id="editBrandName" type="text" placeholder="Your Brand / Name" class="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-xs" />
+        <input id="editLocation" type="text" placeholder="Location · Designation" class="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-xs" />
+        <input id="editEmail" type="email" placeholder="Contact Email" class="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-xs" />
+        <input id="editWhatsapp" type="text" placeholder="WhatsApp Number" class="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-xs" />
+        <input id="editFormEndpoint" type="url" placeholder="Form Endpoint (e.g. https://formspree.io/f/...)" class="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-xs" />
+      </div>
+
+      <!-- Statistics -->
+      <div class="space-y-3 pt-4 border-t border-white/10">
+        <h4 class="text-[11px] uppercase tracking-[0.25em] text-crimson font-semibold">Verified Statistics</h4>
+        <div id="editStatsInputs" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Video Gallery Manager -->
+      <div class="space-y-3 pt-4 border-t border-white/10">
+        <div class="flex items-center justify-between">
+          <h4 class="text-[11px] uppercase tracking-[0.25em] text-crimson font-semibold">9:16 Video Showcase</h4>
+          <button id="addVideoSlotBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-full bg-crimson/20 text-crimson hover:bg-crimson hover:text-white transition-colors">
+            + Add Slot
+          </button>
+        </div>
+        <div id="editVideosList" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <div class="p-5 border-t border-white/10 flex items-center gap-3">
+      <button id="saveEditorBtn" type="button" class="flex-1 py-3 rounded-full bg-crimson hover:bg-ember text-white text-xs font-semibold uppercase tracking-widest transition-colors">
+        Save Changes
+      </button>
+      <button id="resetEditorBtn" type="button" class="px-4 py-3 rounded-full border border-white/15 text-white/65 hover:text-white text-xs">
+        Reset
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. QUICK MEDIA LINKS (EDIT YOUR IMAGES & VIDEOS HERE)
+     * -------------------------------------------------------------------------
+     * Paste your own direct image URLs, MP4 links, YouTube, or Vimeo links
+     * right inside the quotes below.
+     * =========================================================================
+     */
+    const PORTFOLIO_MEDIA = {
+      // >>> HERO PERSONAL PORTRAIT IMAGE LINK <<<
+      heroPortraitUrl: "./assets/images/sudipto.jpg", // Replace assets/images/profile.jpg with your portrait
+
+      // >>> 9:16 VIDEO SHOWCASE LINKS (6 shown on desktop, 4 initially on mobile) <<<
+      videos: [
+        {
+          title: "Project Title 01",
+          category: "Brand Film",
+          videoUrl: "./assets/videos/project-01.mp4",      // <<< PASTE VIDEO LINK HERE (MP4 / YouTube / Vimeo)
+          thumbnailUrl: "./assets/images/thumbnails/project-01.jpg",  // <<< PASTE THUMBNAIL IMAGE LINK HERE
+        },
+        {
+          title: "Project Title 02",
+          category: "Social Reel",
+          videoUrl: "./assets/videos/project-02.mp4",      // <<< PASTE VIDEO LINK HERE
+          thumbnailUrl: "./assets/images/thumbnails/project-02.jpg",  // <<< PASTE THUMBNAIL IMAGE LINK HERE
+        },
+        {
+          title: "Project Title 03",
+          category: "Meta Ad Creative",
+          videoUrl: "./assets/videos/project-03.mp4",      // <<< PASTE VIDEO LINK HERE
+          thumbnailUrl: "./assets/images/thumbnails/project-03.jpg",  // <<< PASTE THUMBNAIL IMAGE LINK HERE
+        },
+        {
+          title: "Project Title 04",
+          category: "Product Edit",
+          videoUrl: "./assets/videos/project-04.mp4",      // <<< PASTE VIDEO LINK HERE
+          thumbnailUrl: "./assets/images/thumbnails/project-04.jpg",  // <<< PASTE THUMBNAIL IMAGE LINK HERE
+        },
+        {
+          title: "Project Title 05",
+          category: "Storytelling",
+          videoUrl: "./assets/videos/project-05.mp4",      // <<< PASTE VIDEO LINK HERE
+          thumbnailUrl: "./assets/images/thumbnails/project-05.jpg",  // <<< PASTE THUMBNAIL IMAGE LINK HERE
+        },
+        {
+          title: "Project Title 06",
+          category: "Campaign Teaser",
+          videoUrl: "./assets/videos/project-06.mp4",      // <<< PASTE VIDEO LINK HERE
+          thumbnailUrl: "./assets/images/thumbnails/project-06.jpg",  // <<< PASTE THUMBNAIL IMAGE LINK HERE
+        },
+      ],
+    };
+
+    /**
+     * =========================================================================
+     * 2. GENERAL PORTFOLIO CONFIGURATION
+     * Replace any placeholder text, links, stats, or team details here.
+     * =========================================================================
+     */
+    const DEFAULT_CONFIG = {
+      brandName: "Growth Studio",
+      role: "Creative Director",
+      location: "Your brand, our creative mind",
+      availability: "Available for Projects",
+      email: "hello@yourdomain.com",
+      whatsapp: "+91 62964 42920",
+      linkedin: "https://linkedin.com",
+      instagram: "https://instagram.com",
+      formEndpoint: "", // Paste your Formspree/backend URL here (e.g., https://formspree.io/f/xxxxxx)
+      portraitDataUrl: PORTFOLIO_MEDIA.heroPortraitUrl,
+      stats: [
+        { label: "Years of Experience", value: "5+" },
+        { label: "Projects Completed", value: "150+" },
+        { label: "Brands Worked With", value: "11+" },
+        { label: "Content Created", value: "10,000+" },
+      ],
+      expertise: [
+        { icon: "share-2", title: "Social Media Management", desc: "End-to-end channel architecture, editorial calendars, and community growth systems." },
+        { icon: "trending-up", title: "Digital Marketing Strategy", desc: "Full-funnel acquisition frameworks built around attention, trust, and measurable ROI." },
+        { icon: "target", title: "Meta Ads & Creative Strategy", desc: "Scroll-stopping ad concepts, hook testing, and high-converting campaign creatives." },
+        { icon: "clapperboard", title: "Video Editing & Production", desc: "Cinema-paced Reels, Shorts, and brand films engineered for maximum watch retention." },
+        { icon: "palette", title: "Graphic Design & Direction", desc: "Cohesive visual systems, campaign key visuals, and unmistakable editorial aesthetics." },
+        { icon: "sparkles", title: "Brand Development", desc: "Positioning, visual identity, and narrative voice that separates leaders from noise." },
+        { icon: "globe", title: "Website Development", desc: "High-converting, responsive portfolio and brand websites with fluid motion design." },
+        { icon: "workflow", title: "Marketing Automation", desc: "Smart lead-capture workflows, DM funnels, and email sequences that scale effortlessly." },
+      ],
+      videos: PORTFOLIO_MEDIA.videos,
+      team: [
+        { role: "Social Media Manager", name: "Srii chatterjee", image: "./assets/images/srii.jpg", bio: "Replace with a short introduction highlighting content planning and growth expertise.", tags: ["Strategy", "Community"] },
+        { role: "Video Editing Expert", name: "Team Member Name", image: "./assets/images/team/team-02.jpg", bio: "Replace with a short introduction covering pacing, color grading, and motion graphics.", tags: ["Editing", "Motion"] },
+        { role: "Graphic Designer", name: "Anshuman Biswas", image: "./assets/images/anshu.jpg", bio: "Replace with a short introduction covering visual identity, typography, and art direction.", tags: ["Branding", "Visuals"] },
+        { role: "Creative Strategist", name: "Team Member Name", image: "./assets/images/team/team-04.jpg", bio: "Replace with a short introduction covering campaign ideation and audience psychology.", tags: ["Campaigns", "Direction"] },
+      ],
+      services: [
+        { num: "01", title: "Social Media Management", desc: "Consistent, high-craft presence tailored to turn passive viewers into loyal advocates." },
+        { num: "02", title: "Digital Marketing", desc: "Data-informed campaigns designed to amplify visibility, leads, and brand equity." },
+        { num: "03", title: "Content Strategy", desc: "Storytelling frameworks that align every post and reel with clear business goals." },
+        { num: "04", title: "Video Editing", desc: "Dynamic vertical and widescreen edits featuring crisp pacing, sound design, and color." },
+        { num: "05", title: "Graphic Design", desc: "Elevated social carousels, campaign posters, and cohesive visual assets." },
+        { num: "06", title: "Meta Advertising Creative Strategy", desc: "Creative-first paid social concepts built to lower CPA and scale winning angles." },
+        { num: "07", title: "Brand Identity", desc: "Distinctive typography, color systems, and guidelines that command premium positioning." },
+        { num: "08", title: "Website Development", desc: "Modern, fast, mobile-first web experiences built to showcase and convert." },
+        { num: "09", title: "Marketing Automation", desc: "Streamlined funnels and automated touchpoints that nurture prospects around the clock." },
+      ],
+    };
+
+    let config = loadConfig();
+
+    function loadConfig() {
+      try {
+        const saved = localStorage.getItem("growth_studio_portfolio_config_v2");
+        if (saved) {
+          return { ...DEFAULT_CONFIG, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn("Could not read saved config:", e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    }
+
+    function saveConfig() {
+      try {
+        localStorage.setItem("growth_studio_portfolio_config_v2", JSON.stringify(config));
+      } catch (e) {
+        console.warn("Could not persist config:", e);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 2. INTERACTIVE ATMOSPHERIC SMOKE CANVAS (Hero Background)
+     * Realistic layered dark grey & muted crimson smoke plumes that drift
+     * naturally and displace smoothly around the mouse or touch pointer.
+     * =========================================================================
+     */
+    function initSmokeCanvas() {
+      const canvas = document.getElementById("smokeCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      let width = 0;
+      let height = 0;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+      const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
+      let lastX = 0, lastY = 0;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const isMobile = window.innerWidth < 768;
+      const PARTICLE_COUNT = isMobile ? 22 : 42;
+      const particles = [];
+
+      function createParticle(randomPos = true) {
+        const isCrimson = Math.random() < 0.28;
+        return {
+          x: randomPos ? Math.random() * width : (Math.random() < 0.5 ? -100 : width + 100),
+          y: randomPos ? Math.random() * height : Math.random() * height,
+          baseVx: (Math.random() - 0.5) * 0.28,
+          baseVy: -0.08 - Math.random() * 0.22,
+          vx: 0,
+          vy: 0,
+          radius: (isMobile ? 120 : 180) + Math.random() * (isMobile ? 130 : 210),
+          alpha: isCrimson ? (0.045 + Math.random() * 0.05) : (0.04 + Math.random() * 0.055),
+          color: isCrimson ? [217, 56, 41] : [115, 118, 128],
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.004 + Math.random() * 0.006,
+        };
+      }
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push(createParticle(true));
+      }
+
+      // Mouse interaction
+      const hero = document.getElementById("home");
+      hero.addEventListener("mousemove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const nx = e.clientX - rect.left;
+        const ny = e.clientY - rect.top;
+        pointer.vx = (nx - lastX) * 0.45;
+        pointer.vy = (ny - lastY) * 0.45;
+        pointer.x = nx;
+        pointer.y = ny;
+        pointer.active = true;
+        lastX = nx;
+        lastY = ny;
+      });
+      hero.addEventListener("mouseleave", () => {
+        pointer.active = false;
+      });
+
+      // Touch interaction
+      hero.addEventListener("touchmove", (e) => {
+        const touch = e.touches[0];
+        if (!touch) return;
+        const rect = canvas.getBoundingClientRect();
+        const nx = touch.clientX - rect.left;
+        const ny = touch.clientY - rect.top;
+        pointer.vx = (nx - lastX) * 0.35;
+        pointer.vy = (ny - lastY) * 0.35;
+        pointer.x = nx;
+        pointer.y = ny;
+        pointer.active = true;
+        lastX = nx;
+        lastY = ny;
+      }, { passive: true });
+      hero.addEventListener("touchend", () => {
+        pointer.active = false;
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Deep base tone
+        ctx.fillStyle = "#08080a";
+        ctx.fillRect(0, 0, width, height);
+
+        // Subtle warm glow following pointer
+        if (pointer.active) {
+          const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 260);
+          glow.addColorStop(0, "rgba(217, 56, 41, 0.08)");
+          glow.addColorStop(1, "rgba(8, 8, 10, 0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        // Update & draw layered smoke plumes
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.phase += p.speed;
+
+          // Natural organic drift
+          p.x += p.baseVx + Math.sin(p.phase) * 0.25 + p.vx;
+          p.y += p.baseVy + Math.cos(p.phase * 0.8) * 0.15 + p.vy;
+
+          // Cursor displacement force
+          if (pointer.active) {
+            const dx = p.x - pointer.x;
+            const dy = p.y - pointer.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const influence = 260;
+            if (dist < influence && dist > 1) {
+              const force = (1 - dist / influence) * 0.65;
+              p.vx += (dx / dist) * force + pointer.vx * 0.03;
+              p.vy += (dy / dist) * force + pointer.vy * 0.03;
+            }
+          }
+
+          // Smooth damping
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+
+          // Wrap edges gracefully
+          const margin = p.radius * 0.9;
+          if (p.y < -margin) p.y = height + margin;
+          if (p.y > height + margin) p.y = -margin;
+          if (p.x < -margin) p.x = width + margin;
+          if (p.x > width + margin) p.x = -margin;
+
+          // Soft volumetric gradient
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+          const [r, g, b] = p.color;
+          grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${p.alpha})`);
+          grad.addColorStop(0.5, `rgba(${r}, ${g}, ${b}, ${p.alpha * 0.42})`);
+          grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    /**
+     * =========================================================================
+     * 3. RENDER DYNAMIC SECTIONS
+     * =========================================================================
+     */
+    function renderAll() {
+      // Hero portrait: replace assets/images/profile.jpg to update your photo.
+      const heroPortraitImg = document.getElementById("heroPortraitImg");
+      const heroPortraitPlaceholder = document.getElementById("heroPortraitPlaceholder");
+      if (heroPortraitImg && config.portraitDataUrl) {
+        heroPortraitImg.src = config.portraitDataUrl;
+        heroPortraitImg.onload = () => {
+          heroPortraitImg.classList.remove("hidden");
+          if (heroPortraitPlaceholder) heroPortraitPlaceholder.classList.add("hidden");
+        };
+        heroPortraitImg.onerror = () => {
+          heroPortraitImg.classList.add("hidden");
+          if (heroPortraitPlaceholder) heroPortraitPlaceholder.classList.remove("hidden");
+        };
+      }
+      document.getElementById("navBrandName").textContent = config.brandName;
+      document.getElementById("footerBrandName").textContent = config.brandName;
+      document.getElementById("heroCardName").textContent = config.brandName;
+      document.getElementById("heroCardRole").textContent = config.role;
+      document.getElementById("heroLocation").textContent = config.location;
+      document.getElementById("heroAvailability").textContent = config.availability;
+
+      // Contact Links
+      const emailTextEl = document.getElementById("contactEmailText");
+      const emailLinkEl = document.getElementById("contactEmailLink");
+      if (emailTextEl) emailTextEl.textContent = config.email;
+      if (emailLinkEl) emailLinkEl.href = `mailto:${config.email}`;
+      const waTextEl = document.getElementById("contactWhatsappText");
+      const waLinkEl = document.getElementById("contactWhatsappLink");
+      if (waTextEl) waTextEl.textContent = config.whatsapp;
+      const digits = (config.whatsapp || "").replace(/[^\d]/g, "");
+      const waUrl = `https://wa.me/${digits || "916296442920"}`;
+      if (waLinkEl) waLinkEl.href = waUrl;
+      const floatingWaBtn = document.getElementById("floatingWhatsappBtn");
+      if (floatingWaBtn) floatingWaBtn.href = waUrl;
+
+      const ytEl = document.getElementById("socialYoutubeLink");
+      const fbEl = document.getElementById("socialFacebookLink");
+      const igEl = document.getElementById("socialInstagramLink");
+      const liEl = document.getElementById("socialLinkedinLink");
+      if (ytEl) ytEl.href = config.youtube || "https://youtube.com";
+      if (fbEl) fbEl.href = config.facebook || "https://facebook.com";
+      if (igEl) igEl.href = config.instagram || "https://instagram.com";
+      if (liEl) liEl.href = config.linkedin || "https://linkedin.com";
+
+      // Stats
+      const statsGrid = document.getElementById("statsGrid");
+      statsGrid.innerHTML = config.stats.map(s => `
+        <div class="glow-card rounded-2xl p-5 flex flex-col justify-between">
+          <div class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">${escapeHtml(s.value)}</div>
+          <div class="text-[11px] uppercase tracking-[0.16em] text-white/45 mt-2">${escapeHtml(s.label)}</div>
+        </div>
+      `).join("");
+
+      // Expertise
+      const expertiseGrid = document.getElementById("expertiseGrid");
+      expertiseGrid.innerHTML = config.expertise.map((item, idx) => `
+        <article
+          class="glow-card service-card-reveal rounded-2xl p-6 flex flex-col gap-4"
+          data-service-index="${idx}"
+        >
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-crimson">
+              <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+            </div>
+            <span class="font-mono text-[11px] text-white/25">0${idx + 1}</span>
+          </div>
+          <div>
+            <h3 class="font-display text-base font-bold text-white mb-2">${escapeHtml(item.title)}</h3>
+            <p class="text-xs sm:text-sm text-white/55 leading-relaxed">${escapeHtml(item.desc)}</p>
+          </div>
+        </article>
+      `).join("");
+
+      // 9:16 Video Gallery
+      renderVideoGallery();
+
+      // Team
+      const teamGrid = document.getElementById("teamGrid");
+      teamGrid.innerHTML = config.team.map((member, idx) => `
+        <article class="glow-card rounded-2xl sm:rounded-3xl overflow-hidden group max-w-[230px] sm:max-w-none w-full mx-auto">
+          <div class="aspect-[4/5] bg-gradient-to-b from-[#1a1a22] to-[#0d0d11] relative flex flex-col items-center justify-center overflow-hidden">
+            ${member.image
+              ? `<img src="${escapeHtml(member.image)}" alt="${escapeHtml(member.name)}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" onerror="this.style.display='none'" />`
+              : `<div class="flex flex-col items-center justify-center p-4 sm:p-6 text-center">
+                   <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full border border-dashed border-white/20 group-hover:border-crimson flex items-center justify-center mb-2.5 sm:mb-3 transition-colors">
+                     <i data-lucide="user" class="w-5 h-5 sm:w-7 sm:h-7 text-white/40 group-hover:text-crimson transition-colors"></i>
+                   </div>
+                   <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-white/35">Add team photo</span>
+                 </div>`
+            }
+            <span class="absolute top-3 right-3 sm:top-4 sm:right-4 font-mono text-[10px] text-white/70 z-10">0${idx + 1}</span>
+          </div>
+          <div class="p-3.5 sm:p-6">
+            <p class="text-[9.5px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.22em] text-crimson font-medium mb-1">${escapeHtml(member.role)}</p>
+            <h3 class="font-display text-sm sm:text-lg font-bold text-white mb-1.5 sm:mb-2">${escapeHtml(member.name)}</h3>
+            <p class="text-[11px] sm:text-xs text-white/55 leading-relaxed mb-3 sm:mb-4">${escapeHtml(member.bio)}</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${member.tags.map(t => `<span class="text-[9px] sm:text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-white/60">${escapeHtml(t)}</span>`).join("")}
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      // Services
+      const servicesGrid = document.getElementById("servicesGrid");
+      servicesGrid.innerHTML = config.services.map((s, idx) => `
+        <article
+          class="glow-card service-card-reveal rounded-2xl p-7 flex flex-col justify-between min-h-[190px] group"
+          data-service-index="${idx}"
+        >
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-crimson">${escapeHtml(s.num)}</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-white/30 group-hover:text-crimson group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+          </div>
+          <div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">${escapeHtml(s.title)}</h3>
+            <p class="text-xs sm:text-sm text-white/55 leading-relaxed">${escapeHtml(s.desc)}</p>
+          </div>
+        </article>
+      `).join("");
+
+      observeServiceCards();
+      lucide.createIcons();
+    }
+
+    let serviceObserver;
+    function observeServiceCards() {
+      if (serviceObserver) serviceObserver.disconnect();
+      const cards = document.querySelectorAll(".service-card-reveal");
+      serviceObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const card = entry.target;
+            const idx = Number(card.dataset.serviceIndex || 0);
+            // Subtle stagger on desktop rows; immediate smooth pop on mobile
+            const delay = window.innerWidth >= 768 ? (idx % 3) * 110 : 40;
+            setTimeout(() => {
+              card.classList.add("is-visible");
+            }, delay);
+            serviceObserver.unobserve(card);
+          }
+        });
+      }, { threshold: 0.18, rootMargin: "0px 0px -40px 0px" });
+
+      cards.forEach((card) => serviceObserver.observe(card));
+    }
+
+    function renderVideoGallery() {
+      const gallery = document.getElementById("videoGallery");
+      gallery.innerHTML = config.videos.map((v, idx) => `
+        <div
+          class="video-card-item group relative aspect-[9/16] rounded-2xl overflow-hidden border border-white/10 bg-[#121217] cursor-pointer hoverable"
+          onclick="openVideoLightbox(${idx})"
+          role="button"
+          tabindex="0"
+          aria-label="Play ${escapeHtml(v.title)}"
+        >
+          ${v.thumbnailUrl
+            ? `<img src="${escapeHtml(v.thumbnailUrl)}" alt="${escapeHtml(v.title)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />`
+            : `<div class="absolute inset-0 bg-gradient-to-b from-[#1a1a22] via-[#101015] to-[#08080a] flex flex-col items-center justify-center p-4 text-center">
+                 <span class="font-mono text-[10px] text-white/25 mb-2">9:16 REEL · 0${idx + 1}</span>
+                 <p class="text-[11px] text-white/40 max-w-[140px]">Add video URL or thumbnail in Manage Videos</p>
+               </div>`
+          }
+
+          <!-- Cinematic Gradient Scrim -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+
+          <!-- Play Button Overlay -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center text-white group-hover:bg-crimson group-hover:border-crimson group-hover:scale-110 transition-all duration-300 shadow-2xl">
+              <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+            </div>
+          </div>
+
+          <!-- Bottom Title & Category -->
+          <div class="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
+            ${v.category ? `<span class="inline-block text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-crimson font-semibold mb-1">${escapeHtml(v.category)}</span>` : ""}
+            <h3 class="font-display text-xs sm:text-base font-bold text-white leading-tight line-clamp-2">${escapeHtml(v.title)}</h3>
+          </div>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    /**
+     * =========================================================================
+     * 4. VIDEO LIGHTBOX MODAL
+     * =========================================================================
+     */
+    function openVideoLightbox(index) {
+      const video = config.videos[index];
+      if (!video) return;
+
+      const modal = document.getElementById("videoModal");
+      const container = document.getElementById("modalMediaContainer");
+      document.getElementById("modalVideoTitle").textContent = video.title;
+      document.getElementById("modalVideoCategory").textContent = video.category || "Portfolio Reel";
+
+      const url = (video.videoUrl || "").trim();
+      if (!url) {
+        container.innerHTML = `
+          <div class="p-8 text-center">
+            <i data-lucide="film" class="w-10 h-10 text-crimson mx-auto mb-3"></i>
+            <p class="font-display text-sm font-semibold text-white mb-2">No Video Attached Yet</p>
+            <p class="text-xs text-white/50 leading-relaxed">Click <strong class="text-white">Manage Videos</strong> above the gallery to paste an MP4, YouTube, or Vimeo link for this slot.</p>
+          </div>`;
+      } else if (url.includes("youtube.com") || url.includes("youtu.be")) {
+        const ytId = extractYouTubeId(url);
+        container.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytId}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      } else if (url.includes("vimeo.com")) {
+        const vId = url.split("/").pop().split("?")[0];
+        container.innerHTML = `<iframe class="w-full h-full" src="https://player.vimeo.com/video/${vId}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+      } else {
+        container.innerHTML = `<video src="${escapeHtml(url)}" controls autoplay playsinline class="w-full h-full object-cover"></video>`;
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+    }
+
+    function closeVideoLightbox() {
+      const modal = document.getElementById("videoModal");
+      document.getElementById("modalMediaContainer").innerHTML = "";
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function extractYouTubeId(url) {
+      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{11})/);
+      return match ? match[1] : "";
+    }
+
+    /**
+     * =========================================================================
+     * 5. LIVE CUSTOMIZER DRAWER
+     * =========================================================================
+     */
+    const editorDrawer = document.getElementById("editorDrawer");
+    const editorBackdrop = document.getElementById("editorBackdrop");
+
+    function openEditor() {
+      document.getElementById("editBrandName").value = config.brandName;
+      document.getElementById("editLocation").value = config.location;
+      document.getElementById("editEmail").value = config.email;
+      document.getElementById("editWhatsapp").value = config.whatsapp;
+      document.getElementById("editFormEndpoint").value = config.formEndpoint || "";
+
+      const statsWrap = document.getElementById("editStatsInputs");
+      statsWrap.innerHTML = config.stats.map((s, i) => `
+        <div class="space-y-1">
+          <label class="text-[10px] text-white/45 block">${escapeHtml(s.label)}</label>
+          <input data-stat-idx="${i}" type="text" value="${escapeHtml(s.value)}" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs" />
+        </div>
+      `).join("");
+
+      renderEditorVideos();
+
+      editorBackdrop.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        editorBackdrop.classList.remove("opacity-0");
+        editorDrawer.classList.remove("translate-x-full");
+      });
+    }
+
+    function renderEditorVideos() {
+      const list = document.getElementById("editVideosList");
+      list.innerHTML = config.videos.map((v, i) => `
+        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-widest text-white/50">Video 0${i + 1}</span>
+            ${config.videos.length > 1 ? `<button type="button" onclick="removeVideoSlot(${i})" class="text-[10px] text-red-400 hover:underline">Remove</button>` : ""}
+          </div>
+          <input data-vid-idx="${i}" data-vid-field="title" type="text" value="${escapeHtml(v.title)}" placeholder="Title" class="w-full px-2.5 py-1.5 rounded bg-black/40 border border-white/10 text-white text-xs" />
+          <input data-vid-idx="${i}" data-vid-field="category" type="text" value="${escapeHtml(v.category)}" placeholder="Category (e.g. Brand Film)" class="w-full px-2.5 py-1.5 rounded bg-black/40 border border-white/10 text-white text-xs" />
+          <input data-vid-idx="${i}" data-vid-field="videoUrl" type="url" value="${escapeHtml(v.videoUrl)}" placeholder="Video URL (MP4 / YouTube / Vimeo)" class="w-full px-2.5 py-1.5 rounded bg-black/40 border border-white/10 text-white text-xs" />
+          <input data-vid-idx="${i}" data-vid-field="thumbnailUrl" type="url" value="${escapeHtml(v.thumbnailUrl)}" placeholder="Thumbnail Image URL (optional)" class="w-full px-2.5 py-1.5 rounded bg-black/40 border border-white/10 text-white text-xs" />
+        </div>
+      `).join("");
+    }
+
+    window.removeVideoSlot = (idx) => {
+      config.videos.splice(idx, 1);
+      renderEditorVideos();
+    };
+
+    function closeEditor() {
+      editorBackdrop.classList.add("opacity-0");
+      editorDrawer.classList.add("translate-x-full");
+      setTimeout(() => editorBackdrop.classList.add("hidden"), 300);
+    }
+
+    document.getElementById("addVideoQuickBtn").addEventListener("click", openEditor);
+    document.getElementById("closeEditorBtn").addEventListener("click", closeEditor);
+    editorBackdrop.addEventListener("click", closeEditor);
+
+    document.getElementById("addVideoSlotBtn").addEventListener("click", () => {
+      config.videos.push({
+        title: `Project Title 0${config.videos.length + 1}`,
+        category: "Reel",
+        videoUrl: "",
+        thumbnailUrl: "",
+      });
+      renderEditorVideos();
+    });
+
+    document.getElementById("saveEditorBtn").addEventListener("click", () => {
+      config.brandName = document.getElementById("editBrandName").value.trim() || DEFAULT_CONFIG.brandName;
+      config.location = document.getElementById("editLocation").value.trim() || DEFAULT_CONFIG.location;
+      config.email = document.getElementById("editEmail").value.trim() || DEFAULT_CONFIG.email;
+      config.whatsapp = document.getElementById("editWhatsapp").value.trim() || DEFAULT_CONFIG.whatsapp;
+      config.formEndpoint = document.getElementById("editFormEndpoint").value.trim();
+
+      document.querySelectorAll("[data-stat-idx]").forEach(el => {
+        const i = Number(el.dataset.statIdx);
+        config.stats[i].value = el.value.trim() || "0+";
+      });
+
+      document.querySelectorAll("[data-vid-idx]").forEach(el => {
+        const i = Number(el.dataset.vidIdx);
+        const f = el.dataset.vidField;
+        if (config.videos[i]) config.videos[i][f] = el.value.trim();
+      });
+
+      saveConfig();
+      renderAll();
+      closeEditor();
+    });
+
+    document.getElementById("resetEditorBtn").addEventListener("click", () => {
+      localStorage.removeItem("growth_studio_portfolio_config_v2");
+      config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      renderAll();
+      closeEditor();
+    });
+
+    /**
+     * =========================================================================
+     * 6. CONTACT FORM VALIDATION & REAL SUBMISSION
+     * Never fakes a success message if no backend endpoint is configured or if
+     * the request fails.
+     * =========================================================================
+     */
+    const contactFormEl = document.getElementById("contactForm");
+    if (contactFormEl) {
+      contactFormEl.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const statusBox = document.getElementById("formStatus");
+        const submitBtn = document.getElementById("submitBtn");
+
+        const data = {
+          fullName: document.getElementById("fullName").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          company: document.getElementById("company").value.trim(),
+          service: document.getElementById("service").value.trim(),
+          budget: document.getElementById("budget").value.trim(),
+          description: document.getElementById("description").value.trim(),
+        };
+
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
+        if (!data.fullName || !emailValid || !data.service || !data.description) {
+          showFormStatus("Please fill in your name, a valid email address, required service, and project description.", "error");
+          return;
+        }
+
+        if (!config.formEndpoint) {
+          showFormStatus("No backend form endpoint is configured yet. Open Customize → Form Endpoint to add your Formspree or API URL.", "error");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<span>Sending...</span>`;
+
+        try {
+          const res = await fetch(config.formEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(data),
+          });
+          if (!res.ok) throw new Error(`Server returned ${res.status}`);
+          showFormStatus("Thank you! Your inquiry has been delivered successfully. I will respond shortly.", "success");
+          e.target.reset();
+        } catch (err) {
+          showFormStatus(`Submission failed (${err.message}). Please check your endpoint or reach out directly via email or WhatsApp.`, "error");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<span>Send Inquiry</span><i data-lucide="send" class="w-4 h-4"></i>`;
+          lucide.createIcons();
+        }
+      });
+    }
+
+    function showFormStatus(msg, type) {
+      const box = document.getElementById("formStatus");
+      box.className = `rounded-xl p-4 text-sm border ${
+        type === "success"
+          ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+          : "bg-red-500/10 border-red-500/30 text-red-300"
+      }`;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    /**
+     * =========================================================================
+     * 7. NAVIGATION, MOBILE MENU, VIEW ALL VIDEOS, CURSOR, PRELOADER
+     * =========================================================================
+     */
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    let menuOpen = false;
+
+    function toggleMobileMenu(force) {
+      menuOpen = typeof force === "boolean" ? force : !menuOpen;
+      mobileMenuBtn.setAttribute("aria-expanded", String(menuOpen));
+      if (menuOpen) {
+        mobileMenu.classList.remove("opacity-0", "pointer-events-none", "translate-y-4");
+        document.body.style.overflow = "hidden";
+      } else {
+        mobileMenu.classList.add("opacity-0", "pointer-events-none", "translate-y-4");
+        document.body.style.overflow = "";
+      }
+    }
+    mobileMenuBtn.addEventListener("click", () => toggleMobileMenu());
+    document.querySelectorAll(".mobile-nav-link").forEach(a => a.addEventListener("click", () => toggleMobileMenu(false)));
+
+    // Toggle all videos
+    const galleryEl = document.getElementById("videoGallery");
+    const toggleBtn = document.getElementById("toggleAllVideosBtn");
+    toggleBtn.addEventListener("click", () => {
+      const isCollapsed = galleryEl.classList.toggle("video-grid-collapsed");
+      document.getElementById("toggleAllVideosLabel").textContent = isCollapsed ? "View All Projects" : "Show Fewer Projects";
+    });
+
+    // Modal close events
+    document.getElementById("closeVideoModal").addEventListener("click", closeVideoLightbox);
+    document.getElementById("videoModal").addEventListener("click", (e) => {
+      if (e.target.id === "videoModal") closeVideoLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeVideoLightbox();
+        closeEditor();
+      }
+    });
+
+    // Scroll navbar blur
+    window.addEventListener("scroll", () => {
+      const nav = document.getElementById("navbar");
+      if (window.scrollY > 40) nav.classList.add("nav-scrolled", "py-3.5");
+      else nav.classList.remove("nav-scrolled", "py-3.5");
+    }, { passive: true });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Custom Cursor
+    function initCursor() {
+      if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
+      const dot = document.getElementById("cursorDot");
+      const ring = document.getElementById("cursorRing");
+      let mx = -100, my = -100, rx = -100, ry = -100;
+
+      document.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        dot.style.left = `${mx}px`;
+        dot.style.top = `${my}px`;
+      });
+
+      function loop() {
+        rx += (mx - rx) * 0.16;
+        ry += (my - ry) * 0.16;
+        ring.style.left = `${rx}px`;
+        ring.style.top = `${ry}px`;
+        requestAnimationFrame(loop);
+      }
+      loop();
+
+      document.addEventListener("mouseover", (e) => {
+        if (e.target.closest("a, button, .hoverable")) ring.classList.add("is-hovering");
+      });
+      document.addEventListener("mouseout", (e) => {
+        if (e.target.closest("a, button, .hoverable")) ring.classList.remove("is-hovering");
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Boot
+    window.addEventListener("load", () => {
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+      renderAll();
+      initSmokeCanvas();
+      initCursor();
+
+      const bar = document.getElementById("loaderBar");
+      setTimeout(() => (bar.style.width = "100%"), 80);
+      setTimeout(() => {
+        document.getElementById("preloader").classList.add("hidden-loader");
+      }, 650);
+    });
+  </script>
+</body>
+</html>
