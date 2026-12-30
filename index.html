@@ -919,12 +919,36 @@
         { icon: "workflow", title: "Marketing Automation", desc: "Smart lead-capture workflows, DM funnels, and email sequences that scale effortlessly." },
       ],
       videos: PORTFOLIO_MEDIA.videos,
-      team: [
-        { role: "Social Media Manager", name: "Sudipta Majumdar", image: "./assets/images/team-01.jpg", bio: "Replace with a short introduction highlighting content planning and growth expertise.", tags: ["Strategy", "Community"] },
-        { role: "Video Editing Expert", name: "Srii chatterjee", image: "./assets/images/team/team-02.jpg", bio: "Replace with a short introduction covering pacing, color grading, and motion graphics.", tags: ["Editing", "Motion"] },
-        { role: "Graphic Designer", name: "Anshuman Biswas", image: "./assets/images/team-03.jpg", bio: "Replace with a short introduction covering visual identity, typography, and art direction.", tags: ["Branding", "Visuals"] },
-        { role: "Creative Strategist", name: "Ayshi karmakar", image: "./assets/images/team/team-04.jpg", bio: "Replace with a short introduction covering campaign ideation and audience psychology.", tags: ["Campaigns", "Direction"] },
-      ],
+     team: [
+  {
+    role: "Social Media Manager",
+    name: "Sudipta Majumdar",
+    image: "./assets/images/team/team-01.jpg",
+    bio: "Replace with a short introduction highlighting content planning and growth expertise.",
+    tags: ["Strategy", "Community"]
+  },
+  {
+    role: "Video Editing Expert",
+    name: "Srii Chatterjee",
+    image: "./assets/images/team/team-02.jpg",
+    bio: "Replace with a short introduction covering pacing, color grading, and motion graphics.",
+    tags: ["Editing", "Motion"]
+  },
+  {
+    role: "Graphic Designer",
+    name: "Anshuman Biswas",
+    image: "./assets/images/team/team-03.jpg",
+    bio: "Replace with a short introduction covering visual identity, typography, and art direction.",
+    tags: ["Branding", "Visuals"]
+  },
+  {
+    role: "Creative Strategist",
+    name: "Ayshi Karmakar",
+    image: "./assets/images/team/team-04.jpg",
+    bio: "Replace with a short introduction covering campaign ideation and audience psychology.",
+    tags: ["Campaigns", "Direction"]
+  },
+],
       services: [
         { num: "01", title: "Social Media Management", desc: "Consistent, high-craft presence tailored to turn passive viewers into loyal advocates." },
         { num: "02", title: "Digital Marketing", desc: "Data-informed campaigns designed to amplify visibility, leads, and brand equity." },
@@ -1272,43 +1296,60 @@
       cards.forEach((card) => serviceObserver.observe(card));
     }
 
-    function renderVideoGallery() {
-      const gallery = document.getElementById("videoGallery");
-      gallery.innerHTML = config.videos.map((v, idx) => `
-        <div
-          class="video-card-item group relative aspect-[9/16] rounded-2xl overflow-hidden border border-white/10 bg-[#121217] cursor-pointer hoverable"
-          onclick="openVideoLightbox(${idx})"
-          role="button"
-          tabindex="0"
-          aria-label="Play ${escapeHtml(v.title)}"
-        >
-          ${v.thumbnailUrl
-            ? `<img src="${escapeHtml(v.thumbnailUrl)}" alt="${escapeHtml(v.title)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />`
-            : `<div class="absolute inset-0 bg-gradient-to-b from-[#1a1a22] via-[#101015] to-[#08080a] flex flex-col items-center justify-center p-4 text-center">
-                 <span class="font-mono text-[10px] text-white/25 mb-2">9:16 REEL · 0${idx + 1}</span>
-                 <p class="text-[11px] text-white/40 max-w-[140px]">Add video URL or thumbnail in Manage Videos</p>
-               </div>`
-          }
+function renderVideoGallery() {
+  const gallery = document.getElementById("videoGallery");
 
-          <!-- Cinematic Gradient Scrim -->
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+  gallery.innerHTML = config.videos.map((v, idx) => `
+    <div
+      class="video-card-item group relative aspect-[9/16] rounded-2xl overflow-hidden border border-white/10 bg-[#121217] cursor-pointer hoverable"
+      onclick="openVideoLightbox(${idx})"
+      role="button"
+      tabindex="0"
+      aria-label="Watch ${escapeHtml(v.title)}"
+    >
 
-          <!-- Play Button Overlay -->
-          <div class="absolute inset-0 flex items-center justify-center">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center text-white group-hover:bg-crimson group-hover:border-crimson group-hover:scale-110 transition-all duration-300 shadow-2xl">
-              <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
-            </div>
-          </div>
-
-          <!-- Bottom Title & Category -->
-          <div class="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
-            ${v.category ? `<span class="inline-block text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-crimson font-semibold mb-1">${escapeHtml(v.category)}</span>` : ""}
-            <h3 class="font-display text-xs sm:text-base font-bold text-white leading-tight line-clamp-2">${escapeHtml(v.title)}</h3>
-          </div>
+      ${v.videoUrl ? `
+        <video
+          src="${escapeHtml(v.videoUrl)}"
+          poster="${escapeHtml(v.thumbnailUrl || "")}"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          class="absolute inset-0 w-full h-full object-cover"
+        ></video>
+      ` : `
+        <div class="absolute inset-0 bg-gradient-to-b from-[#1a1a22] to-[#08080a] flex items-center justify-center">
+          <p class="text-white/50 text-xs">Video coming soon</p>
         </div>
-      `).join("");
-      lucide.createIcons();
-    }
+      `}
+
+      <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none"></div>
+
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center text-white group-hover:bg-crimson transition-all duration-300">
+          <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+        </div>
+      </div>
+
+      <div class="absolute inset-x-0 bottom-0 p-3.5 sm:p-5 pointer-events-none">
+        ${v.category ? `
+          <span class="inline-block text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-crimson font-semibold mb-1">
+            ${escapeHtml(v.category)}
+          </span>
+        ` : ""}
+        <h3 class="font-display text-xs sm:text-base font-bold text-white leading-tight">
+          ${escapeHtml(v.title)}
+        </h3>
+      </div>
+
+    </div>
+  `).join("");
+
+  lucide.createIcons();
+}
+
 
     /**
      * =========================================================================
